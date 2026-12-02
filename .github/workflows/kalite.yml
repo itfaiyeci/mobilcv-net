@@ -21,6 +21,8 @@ jobs:
       - run: git clone --depth 1 https://github.com/itfaiyeci/cv-olusturucu /tmp/com
       - name: CSP (her sayfada ayni guvenlik politikasi)
         run: python3 .github/csp.py kontrol
+      - name: Dil cubugu ve dil ana sayfasi hreflang (02.12)
+        run: python3 .github/dil.py kontrol
       - name: Kontrol
         run: |
           set +e

@@ -86,6 +86,10 @@ jobs:
         if: steps.week.outputs.skip != 'true'
         run: python3 .github/csp.py ekle
 
+      - name: Dil cubugu ekle (02.12 – yeni sayfa da dil seciciyle cikar)
+        if: steps.week.outputs.skip != 'true'
+        run: python3 .github/dil.py ekle
+
       - name: Onay icin taslak olustur
         if: steps.week.outputs.skip != 'true'
         # 17.11: surum etiketi degil sabit commit (v7.0.11) – sahibi etiketi tasirsa bize kendiliginden gecmesin
