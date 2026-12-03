@@ -4,7 +4,7 @@
   python3 .github/dil.py kontrol  # dil çubuğu eksik/eski ya da hreflang eksikse çıkış 1 (CI)
 Neden: 02.12 denetimi – Türkçe ana sayfadan başka dile geçiş yoktu, diğer diller yalnız İngilizceye bağlanıyordu,
 RU/DE/FR/ES/PT/IT/AR/ZH ana sayfalarında hreflang yoktu.
-Japonca (ja/) ana sayfası yok: çubukta gösterilmez, ana sayfa açılınca DILLER listesine eklenir.
+Japonca ana sayfa 03.12'de eklendi (ja/index.html).
 Sayfanın kendi "lang-switch" bağlantısı (karşılık gelen sayfaya giden) olduğu gibi kalır."""
 import pathlib, re, sys
 
@@ -15,7 +15,7 @@ DILLER = [
     ('tr', '', 'Türkçe'), ('en', 'en/', 'English'), ('ru', 'ru/', 'Русский'),
     ('de', 'de/', 'Deutsch'), ('fr', 'fr/', 'Français'), ('es', 'es/', 'Español'),
     ('pt', 'pt/', 'Português'), ('it', 'it/', 'Italiano'), ('ar', 'ar/', 'العربية'),
-    ('zh', 'zh/', '中文'),
+    ('zh', 'zh/', '中文'), ('ja', 'ja/', '日本語'),
 ]
 SITE = 'https://mobilcv.net/'
 BAS, SON = '<!--dil-bar-->', '<!--/dil-bar-->'
@@ -29,7 +29,7 @@ STIL = ('<style data-dil-bar>.dil-bar{display:flex;flex-wrap:wrap;justify-conten
 
 def sayfa_dili(rel):
     ilk = rel.parts[0] if len(rel.parts) > 1 else ''
-    return ilk if ilk in {k for k, _, _ in DILLER} | {'ja'} else 'tr'
+    return ilk if ilk in {k for k, _, _ in DILLER} else 'tr'
 
 
 def cubuk(dil):
