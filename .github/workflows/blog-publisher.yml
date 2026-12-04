@@ -89,6 +89,9 @@ jobs:
       - name: Dil cubugu ekle (02.12 – yeni sayfa da dil seciciyle cikar)
         if: steps.week.outputs.skip != 'true'
         run: python3 .github/dil.py ekle
+      - name: YouTube kanal baglantisi (04.12 – yeni sayfa da dil kanalina baglanir)
+        if: steps.week.outputs.skip != 'true'
+        run: python3 .github/yt.py ekle
 
       - name: Onay icin taslak olustur
         if: steps.week.outputs.skip != 'true'

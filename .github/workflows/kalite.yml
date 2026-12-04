@@ -23,6 +23,8 @@ jobs:
         run: python3 .github/csp.py kontrol
       - name: Dil cubugu ve dil ana sayfasi hreflang (02.12)
         run: python3 .github/dil.py kontrol
+      - name: YouTube kanal bağlantısı kontrolü
+        run: python3 .github/yt.py kontrol
       - name: Kontrol
         run: |
           set +e
