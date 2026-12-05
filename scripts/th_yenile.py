@@ -7,7 +7,7 @@ Kullanim: python3 scripts/th_yenile.py kontrol|yenile
            gizli anahtara yazar; calismiyorsa eskisine dokunmaz.
 
 Ortam: GH_PAT (yalniz bu depo, Secrets: read and write), GITHUB_REPOSITORY,
-       THREADS_TOKEN, THREADS_TOKEN_EN, IG_TOKEN, IG_TOKEN_EN.
+       THREADS_TOKEN, THREADS_TOKEN_EN (IG 05.12'de cikarildi).
 Guvenlik: anahtar degerleri hicbir zaman yazdirilmaz; yeni anahtar alinir alinmaz
           ::add-mask:: ile gunlukte gizlenir.
 Kaynak: developers.facebook.com/docs/threads/get-started/long-lived-tokens
@@ -16,8 +16,11 @@ Kaynak: developers.facebook.com/docs/threads/get-started/long-lived-tokens
 """
 import base64, json, os, sys, urllib.parse, urllib.request
 
-ANAHTARLAR = [("THREADS_TOKEN", "threads"), ("THREADS_TOKEN_EN", "threads"),
-              ("IG_TOKEN", "ig"), ("IG_TOKEN_EN", "ig")]   # 05.12: Instagram eklendi
+ANAHTARLAR = [("THREADS_TOKEN", "threads"), ("THREADS_TOKEN_EN", "threads")]
+# 05.12 aksam (kurucu karari): IG_TOKEN ve IG_TOKEN_EN listeden cikarildi. Meta oturumu
+# "guvenlik nedeniyle" gecersiz kildi (code 190); Instagram'a artik API ile gonderi yapilmiyor
+# (Reels elle, telefondan). Yeniden gerekirse: anahtarlari Meta panelinde uret, buraya
+# ("IG_TOKEN", "ig"), ("IG_TOKEN_EN", "ig") ekle ve is akisindaki env satirlarini geri koy.
 API = {
     "threads": dict(me="https://graph.threads.net/v1.0/me", alan="id,username",
                     yenile="https://graph.threads.net/refresh_access_token", tur="th_refresh_token"),

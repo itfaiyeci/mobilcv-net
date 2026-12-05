@@ -30,8 +30,6 @@ jobs:
           GH_PAT: ${{ secrets.GH_SECRETS_PAT }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_TOKEN_EN: ${{ secrets.THREADS_TOKEN_EN }}
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_TOKEN_EN: ${{ secrets.IG_TOKEN_EN }}
         run: |
           ISLEM="${{ github.event.inputs.islem }}"
           if [ -z "$ISLEM" ]; then ISLEM=yenile; fi
