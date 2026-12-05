@@ -1,0 +1,36 @@
+name: Threads anahtar yenileme
+# Yalniz zamanlama ve elle calistirma: disaridan gelen PR'lar bu isi tetikleyemez
+# ve gizli anahtarlara erisemez. Ayrinti: scripts/th_yenile.py
+on:
+  schedule:
+    - cron: "17 6 1,15 * *"   # ayin 1'i ve 15'i 06:17 UTC; 60 gunluk sureye karsi bol pay
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "kontrol (hicbir sey degismez) ya da yenile"
+        required: true
+        default: kontrol
+        type: choice
+        options: [kontrol, yenile]
+permissions:
+  contents: read
+concurrency:
+  group: threads-yenile
+  cancel-in-progress: false
+jobs:
+  yenile:
+    if: github.repository == 'itfaiyeci/mobilcv-net'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pynacl==1.5.0
+      - name: Calistir
+        env:
+          GH_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_TOKEN_EN: ${{ secrets.THREADS_TOKEN_EN }}
+        run: |
+          ISLEM="${{ github.event.inputs.islem }}"
+          if [ -z "$ISLEM" ]; then ISLEM=yenile; fi
+          python3 scripts/th_yenile.py "$ISLEM"
