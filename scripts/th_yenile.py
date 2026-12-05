@@ -1,4 +1,4 @@
-"""Threads anahtarlarini suresi dolmadan yeniler ve GitHub gizli anahtarlarina geri yazar.
+"""Threads ve Instagram anahtarlarini suresi dolmadan yeniler ve GitHub gizli anahtarlarina geri yazar.
 
 Kullanim: python3 scripts/th_yenile.py kontrol|yenile
   kontrol: hicbir sey degistirmez; anahtarlar calisiyor mu, PAT gizli anahtar
@@ -7,14 +7,23 @@ Kullanim: python3 scripts/th_yenile.py kontrol|yenile
            gizli anahtara yazar; calismiyorsa eskisine dokunmaz.
 
 Ortam: GH_PAT (yalniz bu depo, Secrets: read and write), GITHUB_REPOSITORY,
-       THREADS_TOKEN, THREADS_TOKEN_EN.
+       THREADS_TOKEN, THREADS_TOKEN_EN, IG_TOKEN, IG_TOKEN_EN.
 Guvenlik: anahtar degerleri hicbir zaman yazdirilmaz; yeni anahtar alinir alinmaz
           ::add-mask:: ile gunlukte gizlenir.
 Kaynak: developers.facebook.com/docs/threads/get-started/long-lived-tokens
+        developers.facebook.com/documentation/instagram-platform/reference/refresh_access_token
+        (Instagram: en az 24 saatlik, suresi dolmamis anahtar; yenilenen 60 gun gecerli)
 """
 import base64, json, os, sys, urllib.parse, urllib.request
 
-ANAHTARLAR = ["THREADS_TOKEN", "THREADS_TOKEN_EN"]
+ANAHTARLAR = [("THREADS_TOKEN", "threads"), ("THREADS_TOKEN_EN", "threads"),
+              ("IG_TOKEN", "ig"), ("IG_TOKEN_EN", "ig")]   # 05.12: Instagram eklendi
+API = {
+    "threads": dict(me="https://graph.threads.net/v1.0/me", alan="id,username",
+                    yenile="https://graph.threads.net/refresh_access_token", tur="th_refresh_token"),
+    "ig": dict(me="https://graph.instagram.com/me", alan="user_id,username",
+               yenile="https://graph.instagram.com/refresh_access_token", tur="ig_refresh_token"),
+}
 GH = "https://api.github.com"
 
 
@@ -40,9 +49,9 @@ def istek(url, yontem="GET", veri=None, pat=None):
         return e.code, j
 
 
-def kim(anahtar):
-    q = urllib.parse.urlencode({"fields": "id,username", "access_token": anahtar})
-    k, j = istek(f"https://graph.threads.net/v1.0/me?{q}")
+def kim(anahtar, api):
+    q = urllib.parse.urlencode({"fields": API[api]["alan"], "access_token": anahtar})
+    k, j = istek(f"{API[api]['me']}?{q}")
     return j.get("username") if k == 200 else None
 
 
@@ -69,24 +78,24 @@ def main():
         sys.exit(1)
     print("PAT: gizli anahtar yetkisi var.")
 
-    for ad in ANAHTARLAR:
+    for ad, api in ANAHTARLAR:
         eski = os.environ.get(ad, "")
         if not eski:
             print(f"{ad}: BOS – atlandi."); hata += 1; continue
-        kullanici = kim(eski)
+        kullanici = kim(eski, api)
         if not kullanici:
             print(f"{ad}: mevcut anahtar CALISMIYOR (suresi dolmus olabilir; elle yeniden uretilmeli)."); hata += 1; continue
         if islem == "kontrol":
             print(f"{ad}: calisiyor (@{kullanici})."); continue
 
-        q = urllib.parse.urlencode({"grant_type": "th_refresh_token", "access_token": eski})
-        k, j = istek(f"https://graph.threads.net/refresh_access_token?{q}")
+        q = urllib.parse.urlencode({"grant_type": API[api]["tur"], "access_token": eski})
+        k, j = istek(f"{API[api]['yenile']}?{q}")
         yeni = j.get("access_token") if k == 200 else None
         if not yeni:
             hata_ozet = (j.get("error") or {}).get("message", "")[:120]
             print(f"{ad}: yenileme BASARISIZ (HTTP {k}) {hata_ozet} – eski anahtar yerinde."); hata += 1; continue
         print(f"::add-mask::{yeni}")
-        if kim(yeni) != kullanici:
+        if kim(yeni, api) != kullanici:
             print(f"{ad}: yeni anahtar dogrulanamadi – gizli anahtar DEGISTIRILMEDI."); hata += 1; continue
         k, _ = istek(f"{GH}/repos/{depo}/actions/secrets/{ad}", "PUT",
                      {"encrypted_value": sifrele(pk["key"], yeni), "key_id": pk["key_id"]}, pat=pat)
