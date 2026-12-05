@@ -52,7 +52,13 @@ def istek(url, yontem="GET", veri=None, pat=None):
 def kim(anahtar, api):
     q = urllib.parse.urlencode({"fields": API[api]["alan"], "access_token": anahtar})
     k, j = istek(f"{API[api]['me']}?{q}")
-    return j.get("username") if k == 200 else None
+    if k != 200:
+        e = j.get("error", {}) if isinstance(j, dict) else {}
+        # Anahtar degeri yazilmaz; yalniz Meta'nin hata kodu ve mesaji.
+        print(f"  ayrinti: HTTP {k}, code={e.get('code')}, subcode={e.get('error_subcode')}, "
+              f"type={e.get('type')}, mesaj={str(e.get('message', ''))[:200]}")
+        return None
+    return j.get("username")
 
 
 def sifrele(acik_anahtar_b64, deger):
