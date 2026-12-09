@@ -127,8 +127,14 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://mobilcv.net/cvmi-nasil-doldurmaliyim.html</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://mobilcv.net/yeni-mezunlar-icin-cv-hazirlama-rehberi.html</loc>
-        <lastmod>2026-07-15</lastmod>
+        <lastmod>2026-12-09</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
