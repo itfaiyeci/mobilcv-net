@@ -128,7 +128,7 @@
     </url>
     <url>
         <loc>https://mobilcv.net/yeni-mezunlar-icin-cv-hazirlama-rehberi.html</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2631,5 +2631,41 @@
         <lastmod>2026-12-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://mobilcv.net/en/how-to-write-a-cv-as-a-recent-graduate.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mobilcv.net/en/should-you-put-a-photo-on-your-cv.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mobilcv.net/en/10-golden-rules-for-interview-success.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mobilcv.net/en/guide-to-changing-careers.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mobilcv.net/en/career-planning-step-by-step.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://mobilcv.net/en/5-career-moves-to-make-before-you-turn-30.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
     </url>
 </urlset>

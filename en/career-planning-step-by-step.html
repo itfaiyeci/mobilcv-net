@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://formspree.io/f/movkoozp; base-uri 'self'; object-src 'none'; frame-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Planning: A Step-by-Step Guide | MobilCV</title>
+    <meta name="description" content="A five-step career plan: skills inventory, target role, gap table, a 12-month plan and a check every three months, with a filled-in example.">
+    <link rel="canonical" href="https://mobilcv.net/en/career-planning-step-by-step.html">
+    <link rel="alternate" hreflang="tr" href="https://mobilcv.net/kariyer-planlamasi-adim-adim-rehber.html">
+    <link rel="alternate" hreflang="en" href="https://mobilcv.net/en/career-planning-step-by-step.html">
+    <link rel="alternate" hreflang="x-default" href="https://mobilcv.net/kariyer-planlamasi-adim-adim-rehber.html">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 24px; box-shadow: 0 8px 40px rgba(0,0,0,0.06); overflow: hidden; }
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 28px;
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.6em; font-weight: 900; color: #0f172a; text-decoration: none; }
+        .logo span { color: #2563eb; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-links a {
+            padding: 10px 20px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+        }
+        .nav-links a:hover { color: #2563eb; background: #dbeafe; }
+        .nav-links a.active { color: #fff; background: #2563eb; }
+        .nav-cta {
+            background: #2563eb;
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+        .nav-cta:hover { background: #1d4ed8 !important; }
+        .lang-switch {
+            padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 40px;
+            color: #64748b; text-decoration: none; font-size: 0.85em; font-weight: 700;
+        }
+        .lang-switch:hover { background: #f1f5f9; }
+        .page-content {
+            padding: 48px 40px 40px;
+        }
+        .page-content .category-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .page-content h1 {
+            font-size: 2.4em;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        .page-content p {
+            color: #334155;
+            margin-bottom: 16px;
+            font-size: 1.05em;
+        }
+        .page-content h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .page-content ul, .page-content ol {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+        .page-content li { margin-bottom: 8px; }
+        .share-box {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+        .share-box p {
+            font-size: 0.95em;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .share-btn {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: #fff !important;
+            transition: opacity 0.2s;
+        }
+        .share-btn:hover { opacity: 0.8; }
+        .share-linkedin { background: #0a66c2; }
+        .share-twitter { background: #000; }
+        .share-whatsapp { background: #25D366; }
+        .cta-box {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .cta-box p {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: background 0.3s ease;
+        }
+        .cta-button:hover { background: #1d4ed8; }
+        .footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 30px;
+            text-align: center;
+            color: #94a3b8;
+        }
+        .footer a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .footer-links a { color: #64748b; font-weight: 500; }
+        .footer-links a:hover { color: #2563eb; }
+        @media (max-width: 640px) {
+            .site-header { flex-direction: column; gap: 12px; padding: 16px; }
+            .nav-links { justify-content: center; }
+            .page-content { padding: 24px 18px; }
+            .page-content h1 { font-size: 1.8em; }
+            .cta-box { padding: 20px; }
+            .cta-button { padding: 12px 24px; font-size: 1em; }
+        }
+    </style>
+    <style data-nav-fit>@media (min-width: 769px) { .nav-links { gap: 2px; } .nav-links a { padding: 10px 13px; } .nav-links .nav-cta { padding: 10px 18px; } }</style>
+<style data-mobil-menu>@media (max-width:640px){.site-header nav{width:100%}.nav-links{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.nav-links::-webkit-scrollbar{display:none}.nav-links li{flex:0 0 auto}.nav-links a{white-space:nowrap}}</style>
+    <style data-dil-bar>.dil-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;margin:4px 0 10px;font-size:.82em;line-height:1.6;color:#64748b}.dil-bar a{color:#475569;text-decoration:none;padding:2px 7px;border-radius:6px}.dil-bar a:hover{background:#f1f5f9;color:#2563eb}.dil-bar a[aria-current]{font-weight:700;color:#2563eb}@media print{.dil-bar{display:none}}</style>
+</head>
+<body>
+<div class="container">
+
+    <header class="site-header">
+        <a href="https://mobilcv.net/en/" class="logo">Mobil<span>CV</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="https://www.mobilcv.com/en/">Homepage</a></li>
+                <li><a href="https://mobilcv.net/en/">Blog</a></li>
+                <li><a href="cv-examples.html">CV Examples</a></li>
+                <li><a href="cv-guide.html">CV Guide</a></li>
+                <li><a href="how-to-write-a-motivation-letter.html">Motivation Letter</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="https://www.mobilcv.com/en/" class="nav-cta">Create Now</a></li>
+                <li><a href="https://mobilcv.net/kariyer-planlamasi-adim-adim-rehber.html" class="lang-switch">🇹🇷 Türkçe</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!--dil-bar--><nav class="dil-bar" aria-label="Language / Dil"><span aria-hidden="true">🌐</span> <a href="https://mobilcv.net/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://mobilcv.net/en/" hreflang="en" lang="en" aria-current="true">English</a> <a href="https://mobilcv.net/ru/" hreflang="ru" lang="ru">Русский</a> <a href="https://mobilcv.net/de/" hreflang="de" lang="de">Deutsch</a> <a href="https://mobilcv.net/fr/" hreflang="fr" lang="fr">Français</a> <a href="https://mobilcv.net/es/" hreflang="es" lang="es">Español</a> <a href="https://mobilcv.net/pt/" hreflang="pt" lang="pt">Português</a> <a href="https://mobilcv.net/it/" hreflang="it" lang="it">Italiano</a> <a href="https://mobilcv.net/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a> <a href="https://mobilcv.net/zh/" hreflang="zh" lang="zh">中文</a> <a href="https://mobilcv.net/ja/" hreflang="ja" lang="ja">日本語</a></nav><!--/dil-bar-->
+
+    <div class="page-content">
+        <span class="category-tag">📂 Career Planning</span>
+        <article>
+<h1>Career Planning: A Step-by-Step Guide</h1>
+<style>
+.ky-ozet{background:#eff6ff;border-radius:16px;padding:18px 22px;margin:18px 0}
+.ky-tablo{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em}
+.ky-tablo th,.ky-tablo td{border:1px solid #e2e8f0;padding:9px 11px;text-align:left;vertical-align:top}
+.ky-tablo th{background:#f1f5f9}
+.ky-iyi{background:#f0fdf4;border:1px solid #86efac;border-radius:14px;padding:12px 16px;margin:10px 0}
+.ky-iyi b{display:block;margin-bottom:4px}
+.ky-ipucu{background:#fffbeb;border-left:5px solid #f59e0b;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+</style>
+<p>A career plan is not a single sentence like “I'll be a manager in five years”; it is a working list that breaks the gap between where you are and where you want to be into small steps. This guide gives you a five-step method you can do with pen and paper or a blank spreadsheet, plus a filled-in example.</p>
+<div class="ky-ozet"><strong>Five steps:</strong> 1. Where am I? → 2. Where do I want to go? → 3. What's the gap? → 4. A 12-month plan → 5. A check every three months.</div>
+
+<h2>1. Where am I? A skills and experience inventory</h2>
+<p>List what you did in your last two jobs and add three things to each: How good am I at this (1–5)? Do I enjoy it (yes/no)? Can I prove it (document, number, referee)?</p>
+<table class="ky-tablo">
+  <tr><th>Task</th><th>Level (1–5)</th><th>Enjoy</th><th>Evidence</th></tr>
+  <tr><td>Monthly sales report</td><td>4</td><td>Yes</td><td>12 months of report files</td></tr>
+  <tr><td>Customer complaints</td><td>3</td><td>No</td><td>Manager's feedback</td></tr>
+  <tr><td>Training new starters</td><td>4</td><td>Yes</td><td>Onboarded 6 people</td></tr>
+</table>
+<p>Tasks you are good at and enjoy are the firmest ground for choosing a target.</p>
+
+<h2>2. Where do I want to go? A target role</h2>
+<p>Write the target as a job title: “sales operations analyst”, “senior accountant”, “training coordinator”. Then collect 10 adverts for it and extract the skills, years of experience and certificates. The ones that repeat most are the role's real requirements.</p>
+<div class="ky-ipucu">💡 If you can, talk to someone in that role for 20 minutes: “What takes up most of your day? How did you get into this job?” That is how you learn what adverts don't say.</div>
+
+<h2>3. What's the gap? A gap table</h2>
+<table class="ky-tablo">
+  <tr><th>Requirement (from adverts)</th><th>Do I have it?</th><th>How will I close it?</th></tr>
+  <tr><td>Advanced Excel (pivot, macros)</td><td>Partly</td><td>Online course + a project with my own data</td></tr>
+  <tr><td>CRM experience</td><td>No</td><td>Volunteer for the CRM project at work</td></tr>
+  <tr><td>Written Spanish (B2)</td><td>B1</td><td>3 hours of writing practice a week; level test in 6 months</td></tr>
+  <tr><td>3 years' experience</td><td>Yes (5 years, different title)</td><td>Describe it in the target role's language on my CV</td></tr>
+</table>
+
+<h2>4. A 12-month plan</h2>
+<p>Split the gaps into three-month blocks with no more than two goals each; too many goals means none get finished.</p>
+<div class="ky-iyi"><b>✅ Example plan</b>
+<strong>Jan–Mar:</strong> Finish the Excel course; build a report from my own sales data.<br>
+<strong>Apr–Jun:</strong> Join the CRM project at work; start Spanish writing practice.<br>
+<strong>Jul–Sep:</strong> Rewrite my CV for the target role; have 2 informational conversations.<br>
+<strong>Oct–Dec:</strong> Apply for target roles; interview preparation.</div>
+
+<h2>5. A check every three months</h2>
+<ol>
+  <li>Which of this block's two goals did I finish?</li>
+  <li>If something isn't finished, is it time, method or the goal itself?</li>
+  <li>Is the target role still what I want?</li>
+</ol>
+<p>Changing the plan is not failure; adjusting direction with new information is part of planning.</p>
+
+<h2>A work log: the hidden half of the plan</h2>
+<p>Note concrete achievements with dates and numbers through the year: “March: new stock report; count discrepancies halved.” These notes become your strongest evidence when you update your CV, in performance reviews and when you discuss pay.</p>
+
+<h2>Plan ready – what next?</h2>
+<ul>
+  <li>Update your CV for the target role: <a href="cv-guide.html">How to write a CV</a></li>
+  <li>Moving to a different field: <a href="guide-to-changing-careers.html">A guide to changing careers</a></li>
+  <li>Interview preparation: <a href="10-golden-rules-for-interview-success.html">10 golden rules for interview success</a></li>
+</ul>
+        </article>
+
+        <div class="share-box">
+            <p>📤 Share this article:</p>
+            <div class="share-buttons">
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mobilcv.net/en/career-planning-step-by-step.html" 
+                   target="_blank" class="share-btn share-linkedin">LinkedIn</a>
+                <a href="https://twitter.com/intent/tweet?url=https://mobilcv.net/en/career-planning-step-by-step.html&text=Career Planning: A Step-by-Step Guide" 
+                   target="_blank" class="share-btn share-twitter">X (Twitter)</a>
+                <a href="https://api.whatsapp.com/send?text=Career Planning: A Step-by-Step Guide - https://mobilcv.net/en/career-planning-step-by-step.html" 
+                   target="_blank" class="share-btn share-whatsapp">WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <p>✨ Create your CV now!</p>
+            <a href="https://www.mobilcv.com/en/" class="cta-button">Create Your CV With MobilCV</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="https://www.mobilcv.com/en/">Homepage</a>
+            <a href="https://mobilcv.net/en/">Blog</a>
+            <a href="cv-examples.html">CV Examples</a>
+        </div>
+        <p>&copy; 2026 MobilCV &mdash; powered by <a href="https://www.mobilcv.com/en/">mobilcv.com</a>.</p>
+        <p data-social-link style="margin-top:6px;font-size:0.85em;"><a href="https://www.instagram.com/mobilcvcom/" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.threads.com/@mobilcvcom" target="_blank" rel="noopener me">Threads</a> · <a href="https://www.tiktok.com/@mobilcv.com" target="_blank" rel="noopener me">TikTok</a> · <a href="https://www.youtube.com/@mobilcven" data-yt target="_blank" rel="noopener me">YouTube</a></p>
+        <p data-legal-links style="margin-top:6px;font-size:0.85em;"><a href="https://mobilcv.net/en/about.html">About Us</a> &middot; <a href="https://mobilcv.net/en/terms.html">Terms of Use</a> &middot; <a href="https://mobilcv.net/en/privacy-policy.html">Privacy Policy</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>
+    </footer>
+
+</div>
+<style data-consent-css>        #cookie-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000; max-width: 640px; margin: 0 auto;
+            background: #fff; color: #1f2937; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.25); padding: 14px 16px;
+            font: 14px/1.5 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: none; }
+        #cookie-consent.show { display: block; }
+        #cookie-consent p { margin: 0 0 10px; }
+        #cookie-consent a { color: #2563eb; }
+        #cookie-consent .cc-btns { display: flex; gap: 10px; }
+        #cookie-consent button { flex: 1; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+            border: 2px solid #2563eb; }
+        #cookie-consent .cc-accept { background: #2563eb; color: #fff; }
+        #cookie-consent .cc-reject { background: #fff; color: #2563eb; }
+        @media print { #cookie-consent { display: none !important; } }
+</style>
+<script data-consent>
+// Google Analytics YALNIZCA ziyaretci "Kabul et" derse yuklenir (KVKK / GDPR).
+(function () {
+    var GA = 'G-4W6V8KX8D8', KEY = 'mobilcv_consent', L = 'en';
+    var T = {"tr": {"msg": "Ziyaret istatistikleri için Google Analytics çerezlerini kullanmak istiyoruz. CV bilgileriniz bundan etkilenmez ve cihazınızda kalır. Analytics verileri ABD dahil yurt dışındaki sunucularda işlenebilir.", "ok": "Kabul et", "no": "Reddet", "more": "Ayrıntılar", "set": "Çerez ayarları", "url": "https://mobilcv.net/gizlilik-politikasi.html"}, "en": {"msg": "We'd like to use Google Analytics cookies to count visits. Your CV data is not affected and stays on your device. Analytics data may be processed on servers abroad, including in the US.", "ok": "Accept", "no": "Reject", "more": "Details", "set": "Cookie settings", "url": "https://mobilcv.net/en/privacy-policy.html"}, "de": {"msg": "Wir möchten Google-Analytics-Cookies verwenden, um Besuche zu zählen. Ihre Lebenslaufdaten sind davon nicht betroffen und bleiben auf Ihrem Gerät. Analytics-Daten können auf Servern im Ausland, auch in den USA, verarbeitet werden.", "ok": "Akzeptieren", "no": "Ablehnen", "more": "Details", "set": "Cookie-Einstellungen", "url": "https://mobilcv.net/de/privacy-policy.html"}, "fr": {"msg": "Nous souhaitons utiliser des cookies Google Analytics pour mesurer les visites. Les données de votre CV ne sont pas concernées et restent sur votre appareil. Les données d'Analytics peuvent être traitées sur des serveurs à l'étranger, notamment aux États-Unis.", "ok": "Accepter", "no": "Refuser", "more": "Détails", "set": "Paramètres des cookies", "url": "https://mobilcv.net/fr/privacy-policy.html"}, "es": {"msg": "Queremos usar cookies de Google Analytics para contar las visitas. Los datos de tu currículum no se ven afectados y se quedan en tu dispositivo. Los datos de Analytics pueden tratarse en servidores en el extranjero, incluido Estados Unidos.", "ok": "Aceptar", "no": "Rechazar", "more": "Detalles", "set": "Configuración de cookies", "url": "https://mobilcv.net/es/privacy-policy.html"}, "it": {"msg": "Vorremmo usare i cookie di Google Analytics per contare le visite. I dati del tuo CV non sono coinvolti e restano sul tuo dispositivo. I dati di Analytics possono essere trattati su server all'estero, anche negli Stati Uniti.", "ok": "Accetta", "no": "Rifiuta", "more": "Dettagli", "set": "Impostazioni cookie", "url": "https://mobilcv.net/it/privacy-policy.html"}, "pt": {"msg": "Gostaríamos de utilizar cookies do Google Analytics para contar as visitas. Os dados do seu currículo não são afetados e ficam no seu dispositivo. Os dados do Analytics podem ser tratados em servidores fora do país, incluindo nos EUA.", "ok": "Aceitar", "no": "Recusar", "more": "Detalhes", "set": "Definições de cookies", "url": "https://mobilcv.net/pt/privacy-policy.html"}, "ru": {"msg": "Мы хотим использовать файлы cookie Google Analytics для подсчёта посещений. Данные вашего резюме это не затрагивает — они остаются на вашем устройстве. Данные Analytics могут обрабатываться на серверах за рубежом, в том числе в США.", "ok": "Принять", "no": "Отклонить", "more": "Подробнее", "set": "Настройки cookie", "url": "https://mobilcv.net/ru/privacy-policy.html"}, "ar": {"msg": "نود استخدام ملفات تعريف الارتباط من Google Analytics لإحصاء الزيارات. لا يتأثر محتوى سيرتك الذاتية ويبقى على جهازك. قد تُعالج بيانات Analytics على خوادم خارج بلدك، بما في ذلك الولايات المتحدة.", "ok": "قبول", "no": "رفض", "more": "التفاصيل", "set": "إعدادات ملفات تعريف الارتباط", "url": "https://mobilcv.net/ar/privacy-policy.html"}, "zh": {"msg": "我们希望使用 Google Analytics Cookie 统计访问量。您的简历数据不受影响，仍只保存在您的设备上。Analytics 数据可能在境外（包括美国）的服务器上处理。", "ok": "接受", "no": "拒绝", "more": "详情", "set": "Cookie 设置", "url": "https://mobilcv.net/zh/privacy-policy.html"}, "ja": {"msg": "訪問数を集計するためにGoogle AnalyticsのCookieを使用したいと考えています。履歴書のデータには影響せず、お使いの端末内に保存されたままです。Analyticsのデータは米国を含む国外のサーバーで処理される場合があります。", "ok": "同意する", "no": "拒否する", "more": "詳細", "set": "Cookie設定", "url": "https://mobilcv.net/ja/privacy-policy.html"}};
+    var t = T[L] || T.en;
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function loadGA() {
+        if (window.__gaLoaded) return; window.__gaLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date()); gtag('config', GA);
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
+    }
+    function clearGA() {
+        var host = location.hostname.replace(/^www\./, '');
+        document.cookie.split(';').forEach(function (c) {
+            var n = c.split('=')[0].trim();
+            if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid') {
+                ['', '.' + host, location.hostname].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+            }
+        });
+    }
+    var box;
+    function render() {
+        box.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr');
+        box.innerHTML = '<p>' + t.msg + ' <a href="' + t.url + '">' + t.more + '</a></p>' +
+            '<div class="cc-btns"><button type="button" class="cc-reject">' + t.no + '</button>' +
+            '<button type="button" class="cc-accept">' + t.ok + '</button></div>';
+        box.querySelector('.cc-accept').onclick = function () { put('granted'); box.classList.remove('show'); loadGA(); };
+        box.querySelector('.cc-reject').onclick = function () { var was = window.__gaLoaded; put('denied'); clearGA(); box.classList.remove('show'); if (was) location.reload(); };
+    }
+    function init() {
+        box = document.createElement('div'); box.id = 'cookie-consent'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite');
+        document.body.appendChild(box); render();
+        var v = get();
+        if (v === 'granted') loadGA(); else if (v !== 'denied') box.classList.add('show');
+        document.querySelectorAll('[data-cookie-settings]').forEach(function (a) {
+            a.textContent = t.set;
+            a.addEventListener('click', function (e) { e.preventDefault(); render(); box.classList.add('show'); });
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
