@@ -24,6 +24,19 @@ YASAK = [
     (r"%\s?\d{2,3}[^<]{0,40}(?:işveren|recruiter|aday|şirket)|\d{2,3}\s?%[^<]{0,40}(?:of (?:employers|recruiters|candidates))", "doğrulanmamış istatistik şüphesi"),
 ]
 
+# Kalip ifadeler (yapay zeka yazisi izleri). Kaynak: Wikipedia "Signs of AI writing" (WikiProject AI Cleanup)
+# kelime/kalip listesi + Turkce karsiliklari. Tek basina sorun degildir; ayni sayfada 3+ farkli kalip
+# "yuzeysel/genel metin" isaretidir. BILGI amacli: toplam bulguya ve STRICT'e sayilmaz.
+KALIP = [
+    r"\bdelv(?:e|es|ing)\b", r"\btapestry\b", r"\bpivotal\b", r"\bunderscore[sd]?\b", r"\btestament\b",
+    r"\bintricate\b", r"\bshowcas(?:e|es|ing)\b", r"\bfoster(?:s|ing)?\b", r"\bcrucial\b", r"\bvibrant\b",
+    r"plays? an? (?:crucial|pivotal|vital|key|significant) role", r"it'?s (?:important|worth) (?:to note|noting)",
+    r"in today'?s (?:fast-paced|competitive|dynamic)", r"\bin conclusion\b",
+    r"günümüz(?:ün)? (?:iş dünyası|rekabetçi)", r"büyük (?:bir )?öneme sahip", r"oldukça önemli", r"(?:kritik|hayati) (?:bir )?öneme",
+    r"önemli bir rol oynar", r"göz ardı edilmemesi gereken", r"\bunutmayın\b", r"\bsonuç olarak\b", r"en iyi şekilde",
+    r"dikkat çekici", r"fark yarat", r"\bdinamik\b", r"kendini(?:zi)? geliştirmeye açık", r"ilk izlenim",
+]
+
 def html_files(root):
     for f in sorted(root.rglob("*.html")):
         rel = f.relative_to(root).as_posix()
@@ -46,6 +59,7 @@ def target_exists(root, path):
     return p.is_file() or (p / "index.html").is_file() or (p.with_suffix(".html")).is_file()
 
 rows = {k: [] for k in ("yasak", "canonical", "link", "sitemap", "robots", "consent", "apex")}
+kalip_rows = []
 counts = {}
 for site, (root, base) in SITES.items():
     n = 0
@@ -56,6 +70,9 @@ for site, (root, base) in SITES.items():
         noindex = re.search(r'name="robots" content="[^"]*noindex', s) is not None
         if not red and not noindex:
             txt = visible_text(s)
+            bulunan = sorted({m.group(0).lower() for pat in KALIP for m in [re.search(pat, txt, re.I)] if m})
+            if len(bulunan) >= 3:
+                kalip_rows.append((len(bulunan), f"{site}/{rel}: {len(bulunan)} kalıp → " + ", ".join(bulunan[:8])))
             for pat, why in YASAK:
                 m = re.search(pat, txt, re.I)
                 if m:
@@ -134,6 +151,10 @@ for k, title in T.items():
     if len(items) > 30:
         lines.append(f"- … ve {len(items) - 30} tane daha")
     lines.append("")
+kalip_rows.sort(key=lambda x: -x[0])
+lines.append(f"## Kalıp ifade (yapay zekâ yazısı izi, 3+ farklı kalıp; bilgi, bulguya sayılmaz): {len(kalip_rows)}")
+lines += [f"- {x}" for _, x in kalip_rows[:30]]
+lines.append("")
 for site, (root, _) in SITES.items():
     r = recent(root)
     lines.append(f"## Son 8 günde değişen sayfalar ({site}): {len(r)}")
