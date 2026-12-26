@@ -55,6 +55,20 @@
     </style>
 <style data-mobil-menu>@media (max-width:640px){.site-header nav{width:100%}.nav-links{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.nav-links::-webkit-scrollbar{display:none}.nav-links li{flex:0 0 auto}.nav-links a{white-space:nowrap}}</style>
     <style data-dil-bar>.dil-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;margin:4px 0 10px;font-size:.82em;line-height:1.6;color:#64748b}.dil-bar a{color:#475569;text-decoration:none;padding:2px 7px;border-radius:6px}.dil-bar a:hover{background:#f1f5f9;color:#2563eb}.dil-bar a[aria-current]{font-weight:700;color:#2563eb}@media print{.dil-bar{display:none}}</style>
+<style data-bsp-css>
+.bsp{border-radius:10px;padding:12px 14px;margin:10px 0;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+.bsp.nein{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+.bsp b{display:block;margin-bottom:4px}
+.bsp-tab{width:100%;border-collapse:collapse;margin:12px 0}
+.bsp-tab th,.bsp-tab td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+.bsp-tab th{background:#f3f4f6;color:#1f2937}
+.bsp-tab td:first-child{font-weight:600}
+.bsp-tab ul{margin:4px 0 0;padding-left:18px}
+@media (max-width:640px){.bsp-tab th,.bsp-tab td{padding:6px 7px;font-size:.95em}.bsp-tab li{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.bsp-uc,.bsp-uc tbody,.bsp-uc tr,.bsp-uc td{display:block}.bsp-uc tr:first-child{display:none}
+.bsp-uc tr{border:1px solid #d1d5db;border-radius:10px;margin:10px 0;overflow:hidden}.bsp-uc td{border:0;padding:8px 12px}
+.bsp-uc td:first-child{background:#f3f4f6}.bsp-uc td:nth-child(2)::before{content:"❌ "}.bsp-uc td:nth-child(3)::before{content:"✅ "}}
+</style>
 </head>
 <body>
 <div class="container">
@@ -107,6 +121,30 @@
 <h3>本人希望記入欄</h3>
 <p>勤務地や勤務時間など、どうしても譲れない条件がある場合に書きます。特にない場合は「貴社の規定に従います。」と書くのが一般的です。</p>
 
+<h2>記入例：学歴・職歴と志望の動機</h2>
+<p>以下の氏名・学校名・会社名はすべて架空です。ご自身の事実に合わせて書き換えてください。</p>
+<h3>学歴・職歴</h3>
+<table class="bsp-tab">
+<tr><th>年月</th><th>学歴・職歴</th></tr>
+<tr><td></td><td style="text-align:center">学歴</td></tr>
+<tr><td>2013年4月</td><td>見本県立見本高等学校 普通科 入学</td></tr>
+<tr><td>2016年3月</td><td>見本県立見本高等学校 普通科 卒業</td></tr>
+<tr><td>2016年4月</td><td>見本ビジネス専門学校 経理科 入学</td></tr>
+<tr><td>2018年3月</td><td>見本ビジネス専門学校 経理科 卒業</td></tr>
+<tr><td></td><td style="text-align:center">職歴</td></tr>
+<tr><td>2018年4月</td><td>株式会社サンプル商事 入社</td></tr>
+<tr><td>2021年3月</td><td>株式会社サンプル商事 退社</td></tr>
+<tr><td>2021年4月</td><td>見本サービス株式会社 入社（総務部で請求書の発行と電話応対を担当）</td></tr>
+<tr><td></td><td>現在に至る</td></tr>
+<tr><td></td><td style="text-align:right">以上</td></tr>
+</table>
+<h3>志望の動機</h3>
+<div class="bsp nein"><b>❌ どの会社にも当てはまる</b>貴社の将来性に魅力を感じ、志望いたしました。一生懸命がんばります。</div>
+<div class="bsp"><b>✅ 経験と仕事がつながっている</b>現在の会社では総務を担当し、月に約80件の請求書を発行しています。経理まで一貫して担当できる貴社の求人を拝見し、この経験を生かせると考えて志望いたしました。</div>
+<h3>免許・資格</h3>
+<div class="bsp nein"><b>❌ 略称</b>簿記2級、普通免許</div>
+<div class="bsp"><b>✅ 正式名称</b>日本商工会議所簿記検定試験2級 合格<br>普通自動車第一種運転免許 取得</div>
+
 <h2>3. 応募者が書かなくてよいこと</h2>
 <p>厚生労働省は「公正な採用選考」として、本籍・出生地、家族に関すること、宗教、支持政党など、本人の適性や能力と関係のない事項を採用選考で把握しないよう事業主に求めています。こうした事項は履歴書に書く必要はありません。</p>
 
@@ -144,8 +182,8 @@
         </div>
 
         <div class="cta-box">
-            <p>✨ Crea subito il tuo CV!</p>
-            <a href="https://www.mobilcv.com/it/" class="cta-button">Crea il CV con MobilCV</a>
+            <p>✨ さっそく作成してみましょう</p>
+            <a href="https://www.mobilcv.com/ja/" class="cta-button">MobilCVで作成する</a>
         </div>
     </div>
 
