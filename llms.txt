@@ -1,0 +1,45 @@
+# MobilCV guides (mobilcv.net)
+
+> Free CV guides, CV examples by profession and career articles in 11 languages. The CV builder itself is a separate site: https://www.mobilcv.com/ (free, no account, CV data stays in the user's browser). The country rules pages list their sources. Example CVs and letters use fictional people and companies.
+
+## CV writing guide, one per language
+
+- [Türkçe](https://mobilcv.net/cv-rehberi.html)
+- [English](https://mobilcv.net/en/cv-guide.html)
+- [Deutsch](https://mobilcv.net/de/lebenslauf-schreiben.html)
+- [Français](https://mobilcv.net/fr/rediger-un-cv.html)
+- [Español](https://mobilcv.net/es/como-hacer-un-curriculum.html)
+- [Italiano](https://mobilcv.net/it/come-fare-un-curriculum.html)
+- [Português (Portugal, Brasil)](https://mobilcv.net/pt/como-fazer-um-curriculo.html)
+- [Русский (Россия)](https://mobilcv.net/ru/kak-sostavit-rezyume.html)
+- [العربية](https://mobilcv.net/ar/how-to-write-a-cv.html)
+- [中文](https://mobilcv.net/zh/ruhe-xie-jianli.html)
+- [日本語 (履歴書)](https://mobilcv.net/ja/rirekisho-no-kakikata.html)
+
+## CV rules by country
+
+- [English](https://mobilcv.net/en/cv-rules-by-country.html): photo, length, personal data and documents for the US, UK, Canada, Australia, Germany, France, the Netherlands, Spain, Italy, the UAE, Japan and Türkiye
+- [Türkçe](https://mobilcv.net/ulkelere-gore-cv-kurallari.html)
+
+## Letters, Erasmus+ and volunteering
+
+- [How to write a motivation letter](https://mobilcv.net/en/how-to-write-a-motivation-letter.html) · [Türkçe](https://mobilcv.net/motivasyon-mektubu-nasil-yazilir.html)
+- [Erasmus+ traineeship: CV and application email](https://mobilcv.net/en/erasmus-traineeship-cv-and-application-email.html) · [Türkçe](https://mobilcv.net/erasmus-staj-cv-basvuru-e-postasi.html) · [Español](https://mobilcv.net/es/practicas-erasmus-curriculum-y-correo.html) · [Italiano](https://mobilcv.net/it/erasmus-traineeship-curriculum-ed-email.html) · [Français](https://mobilcv.net/fr/stage-erasmus-cv-et-mail.html)
+- [European Solidarity Corps volunteering: CV and motivation letter](https://mobilcv.net/en/esc-volunteering-cv-and-motivation-letter.html) · [Türkçe](https://mobilcv.net/esc-gonulluluk-cv-motivasyon-mektubu.html)
+
+## CV examples by profession
+
+- [Türkçe](https://mobilcv.net/)
+- [English](https://mobilcv.net/en/cv-examples.html)
+- [Deutsch](https://mobilcv.net/de/lebenslauf-muster.html)
+- [Français](https://mobilcv.net/fr/exemples-de-cv.html)
+- [Español](https://mobilcv.net/es/ejemplos-de-curriculum.html)
+- [Italiano](https://mobilcv.net/it/esempi-di-curriculum.html)
+- [Русский](https://mobilcv.net/ru/primery-rezyume.html)
+- [日本語](https://mobilcv.net/ja/shokushu-betsu-rirekisho.html)
+
+## Optional
+
+- [CV builder](https://www.mobilcv.com/) and its [llms.txt](https://www.mobilcv.com/llms.txt)
+- [Sitemap](https://mobilcv.net/sitemap.xml)
+- [Contact](mailto:info@mobilcv.com)
