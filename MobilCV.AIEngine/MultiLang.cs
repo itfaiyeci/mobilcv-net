@@ -283,8 +283,8 @@ Rules for the article HTML:
         .post-list a {{ display: block; padding: 18px 22px; border: 1px solid #e2e8f0; border-radius: 16px; text-decoration: none; color: #0f172a; transition: all 0.2s ease; }}
         .post-list a:hover {{ border-color: #2563eb; box-shadow: 0 4px 16px rgba(37,99,235,0.08); }}
         .post-title {{ font-weight: 700; font-size: 1.1em; margin-bottom: 4px; }}
-        .post-meta {{ color: #94a3b8; font-size: 0.85em; }}
-        .badge {{ background: #dbeafe; color: #2563eb; padding: 2px 10px; border-radius: 40px; font-weight: 700; font-size: 0.85em; }}
+        .post-meta {{ color: #596779; font-size: 0.85em; }}
+        .badge {{ background: #dbeafe; color: #1d4ed8; padding: 2px 10px; border-radius: 40px; font-weight: 700; font-size: 0.85em; }}
     </style>
 </head>
 <body>
@@ -525,12 +525,12 @@ Rules for the article HTML:
         .share-btn {{ display: inline-block; padding: 8px 18px; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.85em; color: #fff !important; }}
         .share-linkedin {{ background: #0a66c2; }}
         .share-twitter {{ background: #000; }}
-        .share-whatsapp {{ background: #25D366; }}
+        .share-whatsapp {{ background: #0f7a5c; }}
         .cta-box {{ text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); border-radius: 16px; border: 1px solid #e2e8f0; }}
         .cta-box p {{ font-size: 1.2em; font-weight: 700; color: #0f172a; margin-bottom: 12px; }}
         .cta-button {{ display: inline-block; background: #2563eb; color: #fff; padding: 14px 36px; border-radius: 40px; text-decoration: none; font-weight: 700; font-size: 1.1em; }}
         .cta-button:hover {{ background: #1d4ed8; }}
-        .footer {{ background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 30px; text-align: center; color: #94a3b8; }}
+        .footer {{ background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 30px; text-align: center; color: #596779; }}
         .footer a {{ color: #2563eb; text-decoration: none; font-weight: 600; }}
         .footer-links {{ display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 10px; }}
         .footer-links a {{ color: #64748b; font-weight: 500; }}
