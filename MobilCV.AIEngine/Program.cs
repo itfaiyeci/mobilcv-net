@@ -542,7 +542,7 @@ namespace MobilCV.AIEngine
         .page-content .category-tag {{
             display: inline-block;
             background: #dbeafe;
-            color: #2563eb;
+            color: #1d4ed8;
             padding: 4px 14px;
             border-radius: 40px;
             font-size: 0.75em;
@@ -604,7 +604,7 @@ namespace MobilCV.AIEngine
         .share-btn:hover {{ opacity: 0.8; }}
         .share-linkedin {{ background: #0a66c2; }}
         .share-twitter {{ background: #000; }}
-        .share-whatsapp {{ background: #25D366; }}
+        .share-whatsapp {{ background: #0f7a5c; }}
         .cta-box {{
             text-align: center;
             margin-top: 40px;
@@ -640,7 +640,7 @@ namespace MobilCV.AIEngine
             color: #fff;
         }}
         .newsletter-box p {{
-            color: #94a3b8;
+            color: #596779;
         }}
         .newsletter-form {{
             display: flex;
@@ -680,7 +680,7 @@ namespace MobilCV.AIEngine
             border-top: 1px solid #e2e8f0;
             padding: 30px;
             text-align: center;
-            color: #94a3b8;
+            color: #596779;
         }}
         .footer a {{ color: #2563eb; text-decoration: none; font-weight: 600; }}
         .footer-links {{
@@ -847,7 +847,7 @@ namespace MobilCV.AIEngine
         .page-content .category-tag {{
             display: inline-block;
             background: #dbeafe;
-            color: #2563eb;
+            color: #1d4ed8;
             padding: 4px 14px;
             border-radius: 40px;
             font-size: 0.75em;
@@ -909,7 +909,7 @@ namespace MobilCV.AIEngine
         .share-btn:hover {{ opacity: 0.8; }}
         .share-linkedin {{ background: #0a66c2; }}
         .share-twitter {{ background: #000; }}
-        .share-whatsapp {{ background: #25D366; }}
+        .share-whatsapp {{ background: #0f7a5c; }}
         .cta-box {{
             text-align: center;
             margin-top: 40px;
@@ -941,7 +941,7 @@ namespace MobilCV.AIEngine
             border-top: 1px solid #e2e8f0;
             padding: 30px;
             text-align: center;
-            color: #94a3b8;
+            color: #596779;
         }}
         .footer a {{ color: #2563eb; text-decoration: none; font-weight: 600; }}
         .footer-links {{
