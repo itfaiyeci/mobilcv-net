@@ -111,6 +111,16 @@ for site, (root, base) in SITES.items():
             rows["consent"].append(f"{site}/{rel}: Analytics kodu var ama çerez onayı yok")
     counts[site] = n
     # site haritalari
+    haritada = {l.rstrip("/") for sm in root.glob("sitemap*.xml") for l in re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))}
+    for f, rel in html_files(root) if haritada else ():
+        # 31.12.2026: dizine acik (canonical'i kendisi, noindex/yonlendirme degil) sayfa haritada olmali
+        s = f.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r'rel="canonical" href="([^"]+)"', s)
+        adres = base + "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+        if f.name == "404.html" or is_redirect(s) or re.search(r'name="robots" content="[^"]*noindex', s) or (m and m.group(1).rstrip("/") != adres.rstrip("/")):
+            continue
+        if adres.rstrip("/") not in haritada:
+            rows["sitemap"].append(f"{site}/{rel}: sayfa var, site haritasında yok")
     for sm in sorted(root.glob("sitemap*.xml")):
         for loc in re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8")):
             if not loc.startswith(base):
