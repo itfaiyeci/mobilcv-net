@@ -42,9 +42,31 @@ def cubuk(dil):
             + ' '.join(parca) + f'</nav>{SON}')
 
 
-def hreflang_satirlari():
-    s = [f'<link rel="alternate" hreflang="{k}" href="{SITE}{d}">' for k, d, _ in DILLER]
-    return s + [f'<link rel="alternate" hreflang="x-default" href="{SITE}">']
+# 31.12.2026 – iki ayrı küme (tek yönlü hreflang düzeltmesi):
+#  LISTE: meslek örnekleri listesi. Türkçe karşılığı ana sayfanın kendisidir (142 meslek listesi).
+#  ANA:   dil ana sayfaları (blog). Türkçede ayrı blog ana sayfası yok; bu yüzden kümede tr yok, x-default İngilizce.
+LISTE = {'tr': 'index.html', 'en': 'en/cv-examples.html', 'ru': 'ru/primery-rezyume.html', 'de': 'de/lebenslauf-muster.html',
+         'fr': 'fr/exemples-de-cv.html', 'es': 'es/ejemplos-de-curriculum.html', 'pt': 'pt/exemplos-de-curriculo.html',
+         'it': 'it/esempi-di-curriculum.html', 'ar': 'ar/namadhij-sira-dhatiya.html', 'zh': 'zh/jianli-moban.html',
+         'ja': 'ja/shokushu-betsu-rirekisho.html'}
+# İngilizcesi Türkçesine bağlanan, Türkçesi geri bağlanmayan çiftler
+CIFT = {'iletisim.html': 'en/contact.html', 'cv-rehberi.html': 'en/cv-guide.html',
+        'uzaktan-mulakatlarda-basarili-olma-taktikleri.html': 'en/tactics-for-succeeding-in-remote-interviews.html',
+        'mulakat-sonrasi-tesekkur-e-postasi-nasil-yazilir.html': 'en/how-to-write-a-thank-you-email-after-an-interview.html'}
+
+
+def hreflang_kumesi(yol):
+    """Sayfanın tam hreflang kümesi [(dil, adres)] ya da None (bu betik karışmaz)."""
+    u = lambda d: SITE + ('' if d == 'index.html' else re.sub(r'index\.html$', '', d))
+    if yol in LISTE.values():
+        s = [(k, u(LISTE[k])) for k, _, _ in DILLER if (KOK / LISTE[k]).exists()]
+        return s + [('x-default', SITE)]
+    if re.fullmatch(r'[a-z]{2}/index\.html', yol) and yol[:2] in {k for k, _, _ in DILLER}:
+        return [(k, SITE + d) for k, d, _ in DILLER if k != 'tr'] + [('x-default', SITE + 'en/')]
+    for tr, en in CIFT.items():
+        if yol in (tr, en):
+            return [('tr', SITE + tr), ('en', SITE + en), ('x-default', SITE + tr)]
+    return None
 
 
 def sayfalar():
@@ -60,12 +82,11 @@ def isle(p, t):
         yeni = yeni.replace('</header>', '</header>\n    ' + cubuk(dil), 1)
         if 'data-dil-bar' not in yeni:
             yeni = yeni.replace('</head>', '    ' + STIL + '\n</head>', 1)
-    # dil ana sayfaları: tam hreflang kümesi (tr ana sayfası İngilizce karşılığı olarak cv-examples'ı gösterir, ona dokunulmaz)
-    if rel.name == 'index.html' and len(rel.parts) == 2 and dil in {k for k, _, _ in DILLER if k != 'tr'}:
-        eksik = [s for s in hreflang_satirlari()
-                 if f'<link rel="alternate" hreflang="{re.search(r"hreflang=.([^\"]+)", s).group(1)}"' not in yeni]
-        if eksik:
-            yeni = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + ''.join('\n    ' + s for s in eksik), yeni, count=1)
+    kume = hreflang_kumesi(rel.as_posix())
+    if kume:
+        yeni = re.sub(r'\n[ \t]*<link rel="alternate" hreflang="[^"]+" href="[^"]*">', '', yeni)
+        yeni = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + ''.join(
+            f'\n    <link rel="alternate" hreflang="{k}" href="{a}">' for k, a in kume), yeni, count=1)
     return yeni
 
 
@@ -81,6 +102,15 @@ def main(kip):
                 p.write_text(yeni, encoding='utf-8'); degisen += 1
             else:
                 sorun.append(f'{p.relative_to(KOK)}: dil çubuğu/hreflang eksik ya da eski (python3 .github/dil.py ekle)')
+    # karşılıklılık: A sayfası B'yi gösteriyorsa B de A'yı göstermeli
+    H = {}
+    for p in sayfalar():
+        H[p.relative_to(KOK).as_posix()] = {(m[1] + 'index.html' if m[1].endswith('/') or not m[1] else m[1]) for m in re.findall(
+            r'<link rel="alternate" hreflang="([^"]+)" href="' + re.escape(SITE) + r'([^"]*)"', p.read_text(encoding='utf-8')) if m[0] != 'x-default'}
+    for y, hedefler in sorted(H.items()):
+        for h in sorted(hedefler - {y}):
+            if h not in H or y not in H[h]:
+                sorun.append(f'{y}: hreflang tek yönlü ya da kırık → {h}')
     if kip == 'ekle':
         print(f'{degisen} sayfa güncellendi')
     print(f'başlıksız (çubuk eklenmedi): {", ".join(sorted(atlanan)) or "yok"}')
